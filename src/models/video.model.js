@@ -15,7 +15,7 @@ const videoSchema = new Schema({
         type : String, // cloudinary url
     },
     thumbnail : {
-        type : string,
+        type : String,
         required : true
     }, 
     duration : {
@@ -33,6 +33,7 @@ const videoSchema = new Schema({
     owner : {
         type : Schema.Types.ObjectId,
         ref : "User",
+        required : true
     }
 }, {
     timestamps : true
