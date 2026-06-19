@@ -19,8 +19,8 @@ const getAllVideos = asyncHandler(async (req, res) => {
     const matchStage = {};
     if (query) {
         matchStage.title = {
-            $regex: query,
-            $options: "i"
+            $regex: query, // like search
+            $options: "i" // case - insensitive
         };
     }
     if (userId) {

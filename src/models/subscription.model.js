@@ -14,4 +14,4 @@ const subscriptionSchema = Schema(
     }, {timestamps : true}
 )
 
-export const subscription = model("subscription", subscriptionSchema);
+export const Subscription = model("Subscription", subscriptionSchema);
