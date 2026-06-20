@@ -17,8 +17,8 @@ app.use(express.json({
 app.use(
     express.urlencoded({
         extended: true,
-        limit : "10KB"
-    }) 
+        limit: "10KB"
+    })
 )
 app.use(
     express.static("public")
@@ -33,10 +33,11 @@ app.use(
 
 import userRouter from "./routes/user.route.js";
 import videoRouter from "./routes/video.route.js";
+import tweetRouter from "./routes/tweet.route.js";
 app.use("/api/v1/users", userRouter);
 app.use("/api/v1/videos", videoRouter);
 app.use("/api/v1/subscriptions", subscriptionRouter)
-
+app.use("/api/vi/tweets", tweetRouter);
 // http://localhost:8000/api/v1/users/register
 
 export default app;
