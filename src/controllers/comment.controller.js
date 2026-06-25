@@ -1,7 +1,7 @@
 import mongoose from "mongoose"
-import {Comment} from "../models/comment.model.js"
-import {ApiError} from "../utils/apiError.js"
-import {ApiResponse} from "../utils/apiResponse.js"
+import {comment} from "../models/comment.model.js"
+import {apiError} from "../utils/apiError.js"
+import {apiResponse} from "../utils/apiResponse.js"
 import {asyncHandler} from "../utils/asyncHandler.js"
 
 const getVideoComments = asyncHandler(async (req, res) => {
@@ -9,17 +9,17 @@ const getVideoComments = asyncHandler(async (req, res) => {
     const { page = 1, limit = 10 } = req.query;
 
     if (!mongoose.isValidObjectId(videoId)) {
-        throw new ApiError(400, "Invalid video id");
+        throw new apiError(400, "Invalid video id");
     }
 
-    const comments = await Comment.find({ video: videoId })
+    const comments = await comment.find({ video: videoId })
         .populate("owner")
         .sort({ createdAt: -1 })
         .skip((parseInt(page) - 1) * parseInt(limit))
         .limit(parseInt(limit));
 
     return res.status(200).json(
-        new ApiResponse(
+        new apiResponse(
             200,
             comments,
             "Comments fetched successfully"
@@ -32,21 +32,21 @@ const addComment = asyncHandler(async (req, res) => {
     const { content } = req.body;
 
     if (!mongoose.isValidObjectId(videoId)) {
-        throw new ApiError(400, "Invalid video id");
+        throw new apiResponse(400, "Invalid video id");
     }
 
     if (!content?.trim()) {
-        throw new ApiError(400, "Comment content is required");
+        throw new apiResponse(400, "Comment content is required");
     }
 
-    const comment = await Comment.create({
+    const comment = await comment.create({
         content,
         video: videoId,
         owner: req.user._id
     });
 
     return res.status(201).json(
-        new ApiResponse(
+        new apiResponse(
             201,
             comment,
             "Comment added successfully"
@@ -59,12 +59,12 @@ const updateComment = asyncHandler(async (req, res) => {
     const { content } = req.body;
 
     if (!mongoose.isValidObjectId(commentId)) {
-        throw new ApiError(400, "Invalid comment id");
+        throw new apiResponse(400, "Invalid comment id");
     }
     if (!content?.trim()) {
-        throw new ApiError(400, "Comment content is required");
+        throw new apiResponse(400, "Comment content is required");
     }
-    const comment = await Comment.findByIdAndUpdate(
+    const comment = await comment.findByIdAndUpdate(
         commentId,
         {
             $set: {
@@ -76,10 +76,10 @@ const updateComment = asyncHandler(async (req, res) => {
         }
     );
     if (!comment) {
-        throw new ApiError(404, "Comment not found");
+        throw new apiResponse(404, "Comment not found");
     }
     return res.status(200).json(
-        new ApiResponse(
+        new apiResponse(
             200,
             comment,
             "Comment updated successfully"
@@ -91,17 +91,17 @@ const deleteComment = asyncHandler(async (req, res) => {
     const { commentId } = req.params;
 
     if (!mongoose.isValidObjectId(commentId)) {
-        throw new ApiError(400, "Invalid comment id");
+        throw new apiResponse(400, "Invalid comment id");
     }
 
     const comment = await Comment.findByIdAndDelete(commentId);
 
     if (!comment) {
-        throw new ApiError(404, "Comment not found");
+        throw new apiResponse(404, "Comment not found");
     }
 
     return res.status(200).json(
-        new ApiResponse(
+        new apiResponse(
             200,
             {},
             "Comment deleted successfully"
@@ -114,4 +114,4 @@ export {
     addComment, 
     updateComment,
      deleteComment
-    }
+}

@@ -1,14 +1,14 @@
 import mongoose, {isValidObjectId} from "mongoose"
 import {Like} from "../models/like.model.js"
-import {ApiError} from "../utils/apiError.js"
-import {ApiResponse} from "../utils/apiResponse.js"
+import {apiError} from "../utils/apiError.js"
+import {apiResponse} from "../utils/apiResponse.js"
 import {asyncHandler} from "../utils/asyncHandler.js"
 
 const toggleVideoLike = asyncHandler(async (req, res) => {
     const { videoId } = req.params;
 
     if (!isValidObjectId(videoId)) {
-        throw new ApiError(400, "Invalid video id");
+        throw new apiError(400, "Invalid video id");
     }
 
     const existingLike = await Like.findOne({
@@ -20,7 +20,7 @@ const toggleVideoLike = asyncHandler(async (req, res) => {
         await Like.findByIdAndDelete(existingLike._id);
 
         return res.status(200).json(
-            new ApiResponse(
+            new apiResponse(
                 200,
                 {},
                 "Video unliked successfully"
@@ -34,7 +34,7 @@ const toggleVideoLike = asyncHandler(async (req, res) => {
     });
 
     return res.status(200).json(
-        new ApiResponse(
+        new apiResponse(
             200,
             like,
             "Video liked successfully"
@@ -46,7 +46,7 @@ const toggleCommentLike = asyncHandler(async (req, res) => {
     const { commentId } = req.params;
 
     if (!isValidObjectId(commentId)) {
-        throw new ApiError(400, "Invalid comment id");
+        throw new apiError(400, "Invalid comment id");
     }
 
     const existingLike = await Like.findOne({
@@ -58,7 +58,7 @@ const toggleCommentLike = asyncHandler(async (req, res) => {
         await Like.findByIdAndDelete(existingLike._id);
 
         return res.status(200).json(
-            new ApiResponse(
+            new apiResponse(
                 200,
                 {},
                 "Comment unliked successfully"
@@ -72,7 +72,7 @@ const toggleCommentLike = asyncHandler(async (req, res) => {
     });
 
     return res.status(200).json(
-        new ApiResponse(
+        new apiResponse(
             200,
             like,
             "Comment liked successfully"
@@ -84,7 +84,7 @@ const toggleTweetLike = asyncHandler(async (req, res) => {
     const { tweetId } = req.params;
 
     if (!isValidObjectId(tweetId)) {
-        throw new ApiError(400, "Invalid tweet id");
+        throw new apiError(400, "Invalid tweet id");
     }
 
     const existingLike = await Like.findOne({
@@ -96,7 +96,7 @@ const toggleTweetLike = asyncHandler(async (req, res) => {
         await Like.findByIdAndDelete(existingLike._id);
 
         return res.status(200).json(
-            new ApiResponse(
+            new apiResponse(
                 200,
                 {},
                 "Tweet unliked successfully"
@@ -110,7 +110,7 @@ const toggleTweetLike = asyncHandler(async (req, res) => {
     });
 
     return res.status(200).json(
-        new ApiResponse(
+        new apiResponse(
             200,
             like,
             "Tweet liked successfully"
@@ -125,7 +125,7 @@ const getLikedVideos = asyncHandler(async (req, res) => {
     }).populate("video");
 
     return res.status(200).json(
-        new ApiResponse(
+        new apiResponse(
             200,
             likedVideos,
             "Liked videos fetched successfully"
